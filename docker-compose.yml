@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  oltp-postgres:
+    image: postgres:16-alpine
+    container_name: oltp_postgres_source
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: oltp_production
+      POSTGRES_USER: oltp_user
+      POSTGRES_PASSWORD: oltp_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - oltp_pgdata:/var/lib/postgresql/data
+
+  olap-postgres:
+    image: postgres:16-alpine
+    container_name: olap_postgres_warehouse
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: analytics_warehouse
+      POSTGRES_USER: warehouse_user
+      POSTGRES_PASSWORD: warehouse_secure_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - olap_pgdata:/var/lib/postgresql/data
+
+volumes:
+  oltp_pgdata:
+  olap_pgdata:
